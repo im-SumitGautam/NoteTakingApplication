@@ -1,0 +1,31 @@
+
+Note Taking App
+[MVVM + Room]
+
+1. Creating Entity class
+
+We will create a new class 'Note' that will act as a Entity class for our Room Database and as a model
+class
+
+/**
+ * Parcelable
+ * Parcelable is a interface that a class implementation to be passed within an intent from an
+ * activity to another one.
+ * This way transporting data from one activity to another one by default Parcelable will need to
+ * override two functions.
+ * The describe contents function and write to parcel
+ * In kotlin we don't override describe contents function and write to parcel functions
+ * we use annotation @Parcelize will tell an Android studio and kotlin compiler to generate and write
+ * to parcel and describe contents function as well create factory class automatically.
+ * go to google search Parcelable implementation generator and add plugin id.
+ */
+
+
+ 2. Creating DAO
+
+ We'll create a new interface called "NoteDAO" which represent the Data Access Object For our Room Database.
+
+3. Creating Note Database
+
+We'll create a new abstract class called "NoteDatabase" that will act as a Singleton instance of our
+Room Database
