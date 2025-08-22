@@ -77,7 +77,6 @@ class NoteAdapter : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
         )
 
         holder.itemBinding.ibColor.setBackgroundColor(color)
-
         holder.itemView.setOnClickListener {
             val direction = HomeFragmentDirections.actionHomeFragmentToUpdateNoteFragment(currentNote)
             it.findNavController().navigate(direction)

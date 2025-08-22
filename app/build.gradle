@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.safe.args)
     alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.kotlin.kapt)
 }
 
 android {
@@ -35,12 +36,26 @@ android {
     buildFeatures{
         dataBinding = true
     }
+
+    packagingOptions {
+        resources {
+            excludes += "META-INF/gradle/incremental.annotation.processors"
+        }
+    }
 }
 
-
+configurations.all {
+    resolutionStrategy {
+        force("org.jetbrains:annotations:23.0.0")
+        eachDependency {
+            if (requested.group == "com.intellij" && requested.name == "annotations") {
+                useTarget("org.jetbrains:annotations:23.0.0")
+            }
+        }
+    }
+}
 
 dependencies {
-
     implementation libs.androidx.core.ktx
     implementation libs.androidx.appcompat
     implementation libs.material
@@ -55,12 +70,13 @@ dependencies {
 
 
     // Room
-    implementation libs.room.implimantation
-    implementation libs.room.annotation.processor
-    implementation libs.room.ksp
+    implementation libs.room.implementation
+    implementation "androidx.room:room-ktx:2.7.2"
+    kapt(libs.room.annotation.processor)         // compiler
+
 
     // kotlin coroutines
-    implementation libs.kotlin.coroutines
+    implementation(libs.kotlin.coroutines)
 
     //Navigation
     implementation libs.nav.ui

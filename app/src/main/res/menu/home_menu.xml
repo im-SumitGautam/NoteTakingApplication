@@ -6,7 +6,7 @@
     <item android:id="@+id/menu_search"
         android:icon="@drawable/ic_done"
         android:title="Search"
-        app:actionViewClass="com.google.android.material.search.SearchView"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
         app:showAsAction="ifRoom"
         />
 
